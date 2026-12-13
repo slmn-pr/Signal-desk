@@ -21,6 +21,7 @@ const feedbackSchema = new Schema(
 
 feedbackSchema.index({ workspaceId: 1, status: 1, createdAt: -1 });
 feedbackSchema.index({ workspaceId: 1, category: 1, createdAt: -1 });
+feedbackSchema.index({ workspaceId: 1, title: "text", description: "text" });
 
 export type Feedback = InferSchemaType<typeof feedbackSchema>;
 export const FeedbackModel = models.Feedback ?? model("Feedback", feedbackSchema);
