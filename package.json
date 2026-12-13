@@ -1,0 +1,14 @@
+{
+  "name": "signaldesk",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d mongodb",
+    "db:down": "docker compose down",
+    "typecheck": "bun run --filter @signaldesk/api typecheck"
+  }
+}

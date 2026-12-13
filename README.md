@@ -164,6 +164,7 @@ apps/api/src/
 │
 ├── shared/
 │   ├── database/
+│   │   └── models/                  # Mongoose models and shared domain enums
 │   ├── graphql/
 │   └── common/
 │
@@ -171,6 +172,21 @@ apps/api/src/
 ├── config/
 └── server.ts
 ```
+
+### Database Setup
+
+The API uses MongoDB through Mongoose. Run `bun install`, copy `.env.example` to
+`.env`, then start the local database with `bun run db:up`. Set `MONGODB_URI` in
+`.env` to the connection string for the database; the example is configured for
+the local Docker Compose service. `connectToDatabase` connects to MongoDB and
+waits for the model indexes to initialize. Run `bun run typecheck` to validate
+the API source.
+
+The initial models are User, Workspace, Membership, Feedback, Vote, and Comment.
+Workspace-owned records carry a `workspaceId`; membership and vote uniqueness
+is enforced with compound indexes, and each workspace slug and user email is
+unique. Feedback statuses and membership roles are defined alongside the models
+in `apps/api/src/shared/database/models`.
 
 ### Frontend Organization
 
