@@ -1,30 +1,197 @@
-# Signal Desk
+# SignalDesk
 
-## What is Signal Desk?
+**Product Feedback & Roadmap Platform**
 
-This is and idea to collect customer ideas and update suggestions into a centralize place
+SignalDesk is a SaaS platform that helps software companies collect, organize, prioritize, and manage customer feedback in one centralized place.
 
-## TECH Stack
+It provides a dedicated workspace where users can submit feature requests, report issues, vote on existing suggestions, and participate in discussions.
 
-### Front-End
+Product teams can review feedback, manage its lifecycle, and communicate development progress through a transparent public roadmap.
 
-1. React
-2. Tailwind Css
-3. GraphQl Client
-4. Zod
+**The goal is simple:** Turn scattered customer feedback into actionable product insights.
 
-### Back-end
+## Project Technical Direction
 
+Signal-desk must be developed entirely within the JavaScript/TypeScript ecosystem.
+
+TypeScript is the primary development language for both frontend and backend.
+
+The project follows a Modular Monolith architecture with GraphQL as its primary API communication layer.
+
+The architecture must prioritize:
+
+Maintainability and clean code.
+
+Strong type safety.
+
+Modular and reusable components.
+
+Clear separation of responsibilities.
+
+Scalability without premature complexity.
+
+Testability.
+
+Developer experience.
+
+Production readiness.
+
+The initial implementation must remain a single deployable backend application. Microservices are explicitly out of scope unless future requirements justify architectural separation.
+
+## Technology Stack
+
+### Frontend
+1. TypeScript
+2. React/Next.js 
+3. Tailwind CSS
+4. Apollo Client
+5. GraphQL Code Generator
+6. Zod for client-side validation where appropriate.
+
+### Backend
 1. Node.js
-2. GraphQl
-3. Zod (runtime validation)
-4. JWT
+2. TypeScript
+3. Apollo Server
+4. Express as the HTTP integration layer
+5. GraphQL SDL (Schema Definition Language)
+6. Prisma ORM
+7. Zod for runtime validation.
 
-### Database & Migration
+### Database and Infrastructure
+1. PostgreSQL
+2. Redis for caching and background processing when needed.
+3. BullMQ for background jobs.
+4. Docker and Docker Compose.
+5. Turborepo for monorepo orchestration.
+6. Bun for package management and workspace operations, subject to dependency compatibility.
+7. Node.js is the production backend runtime. Bun must not be assumed to replace Node.js as the runtime without compatibility testing.
 
-1. MongoDB
-2. Prisma (ORM)
+### Testing and Quality
+1. Vitest for unit and integration testing.
+2. Playwright for end-to-end testing.
+3. ESLint for linting.
+4. Prettier for formatting.
+5. TypeScript strict mode.
+6. GitHub Actions for CI/CD.
 
-### Cache
+## System Architecture
 
-1. Redis
+The system follows a Modular Monolith architecture.
+
+The application consists of two main applications:
+
+1. Web application.
+2. Backend API application.
+
+The backend is organized into independent business modules. Each module owns its business logic, validation, GraphQL operations and data access responsibilities.
+
+### High-level architecture
+
+Client:
+Next.js + React + TypeScript
+|
+| GraphQL
+|
+API:
+Apollo Server + Express
+|
+|
+Application Modules:
+Resolvers
+Services
+Repositories
+Validation
+|
+|
+Data Access:
+Prisma ORM
+|
+|
+PostgreSQL
+
+Supporting infrastructure:
+Redis / BullMQ / External Services
+
+GraphQL is the primary interface between frontend and backend.
+
+REST endpoints are permitted only for infrastructure-specific requirements such as health checks, webhooks or integrations where GraphQL is unsuitable.
+
+## Project Structure
+
+SignalDesk uses a monorepo structure managed by Turborepo.
+
+The repository is organized into applications, shared packages, and project documentation.
+
+```text
+signal-desk/
+├── apps/
+│   ├── web/                         # Next.js frontend application
+│   └── api/                         # Node.js GraphQL backend
+│
+├── packages/
+│   ├── graphql/                     # Shared GraphQL definitions
+│   ├── typescript-config/           # Shared TypeScript configurations
+│   └── eslint-config/               # Shared ESLint configuration
+│
+├── docs/                            # Project documentation
+├── docker/                          # Docker-related configurations
+├── .github/                         # GitHub Actions workflows
+│
+├── docker-compose.yml
+├── package.json
+├── turbo.json
+├── tsconfig.json
+├── bun.lock
+└── README.md
+```
+
+### Backend Organization
+
+The backend follows a modular structure based on business domains.
+
+Each module encapsulates its own GraphQL definitions, resolvers, services, repositories, and validation schemas.
+
+```text
+apps/api/src/
+├── modules/
+│   ├── auth/
+│   ├── users/
+│   ├── workspaces/
+│   ├── memberships/
+│   ├── feedback/
+│   ├── votes/
+│   └── comments/
+│
+├── shared/
+│   ├── database/
+│   ├── graphql/
+│   └── common/
+│
+├── infrastructure/
+├── config/
+└── server.ts
+```
+
+### Frontend Organization
+
+The frontend follows a feature-based architecture to keep application features modular and reusable.
+
+```text
+apps/web/src/
+├── app/                             # Next.js App Router
+├── components/                      # Shared UI components
+├── features/
+│   ├── auth/
+│   ├── workspaces/
+│   ├── feedback/
+│   ├── roadmap/
+│   ├── comments/
+│   └── votes/
+│
+├── hooks/
+├── lib/
+├── providers/
+└── styles/
+```
+
+The structure may evolve as the application grows, while maintaining clear boundaries between business modules and shared infrastructure.
