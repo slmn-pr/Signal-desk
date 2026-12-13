@@ -54,11 +54,11 @@ The initial implementation must remain a single deployable backend application. 
 3. Apollo Server
 4. Express as the HTTP integration layer
 5. GraphQL SDL (Schema Definition Language)
-6. Prisma ORM
+6. Mongoose
 7. Zod for runtime validation.
 
 ### Database and Infrastructure
-1. PostgreSQL
+1. MongoDB
 2. Redis for caching and background processing when needed.
 3. BullMQ for background jobs.
 4. Docker and Docker Compose.
@@ -104,10 +104,10 @@ Validation
 |
 |
 Data Access:
-Prisma ORM
+Mongoose
 |
 |
-PostgreSQL
+MongoDB
 
 Supporting infrastructure:
 Redis / BullMQ / External Services
