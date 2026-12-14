@@ -211,3 +211,22 @@ apps/web/src/
 ```
 
 The structure may evolve as the application grows, while maintaining clear boundaries between business modules and shared infrastructure.
+
+### Running the frontend
+
+The web app is a Next.js App Router application in `apps/web`. Copy
+`apps/web/.env.example` to `apps/web/.env.local` if the GraphQL API is not running
+at `http://localhost:4000/graphql`. Then start MongoDB and the API in separate
+terminals, followed by the web app:
+
+```sh
+bun run db:up
+bun run dev
+bun run web:dev
+```
+
+Open `http://localhost:3000`. Create an account and workspace to start a board,
+or open a public board with `http://localhost:3000/?workspace=<workspace-slug>`.
+The frontend talks to the GraphQL API directly; authentication tokens are kept
+in browser local storage. Use `bun run web:typecheck` and `bun run web:build`
+to check the frontend.

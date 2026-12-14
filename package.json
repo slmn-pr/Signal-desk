@@ -10,6 +10,9 @@
     "db:up": "docker compose up -d mongodb",
     "db:down": "docker compose down",
     "dev": "bun run --filter @signaldesk/api dev",
+    "web:dev": "bun run --filter @signaldesk/web dev",
+    "web:build": "bun run --filter @signaldesk/web build",
+    "web:typecheck": "bun run --filter @signaldesk/web typecheck",
     "build": "bun run --filter @signaldesk/api build",
     "test": "bun run --filter @signaldesk/api test",
     "typecheck": "bun run --filter @signaldesk/api typecheck"
