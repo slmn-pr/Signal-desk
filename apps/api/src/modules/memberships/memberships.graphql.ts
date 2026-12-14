@@ -81,7 +81,7 @@ const resolvers = {
     ) => {
       const requesterId = requireUser(context);
       requireValidId(args.userId);
-      const workspace = await WorkspaceModel.findOne({ slug: args.workspaceSlug }).select("_id");
+      const workspace = await WorkspaceModel.findOne({ slug: args.workspaceSlug }).select("_id createdBy");
       if (!workspace) notFound("Workspace");
       const membership = await MembershipModel.findOne({
         workspaceId: workspace._id,

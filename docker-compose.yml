@@ -16,6 +16,20 @@ services:
       timeout: 5s
       retries: 10
 
+  seed:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["node", "apps/api/dist/shared/database/seed.js"]
+    restart: "no"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME:-signaldesk}:${MONGO_ROOT_PASSWORD:-change-me-local-only}@mongodb:27017/signaldesk?authSource=admin
+      DEMO_SEED_COMPOSE_TARGET: "true"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
   api:
     build:
       context: .
@@ -32,6 +46,8 @@ services:
     depends_on:
       mongodb:
         condition: service_healthy
+      seed:
+        condition: service_completed_successfully
     healthcheck:
       test:
         [
@@ -44,6 +60,24 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL:-http://localhost:4000/graphql}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   mongodb_data:

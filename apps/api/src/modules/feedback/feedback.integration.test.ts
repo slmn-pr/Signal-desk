@@ -52,12 +52,14 @@ describe.skipIf(!mongoUri)("feedback GraphQL API", () => {
       .post("/graphql")
       .set("Authorization", `Bearer ${token}`)
       .send({
-        query: `mutation { createFeedback(workspaceSlug: "${workspaceSlug}", title: "Add exports", description: "Export reports to CSV", category: "Reporting") { id status voteCount commentCount } }`,
+        query: `mutation { createFeedback(workspaceSlug: "${workspaceSlug}", title: "Add exports", description: "Export reports to CSV", category: "Reporting") { id status voteCount commentCount createdAt updatedAt } }`,
       });
 
     expect(created.body.errors).toBeUndefined();
     const feedbackId = created.body.data.createFeedback.id;
     expect(created.body.data.createFeedback.status).toBe("open");
+    expect(created.body.data.createFeedback.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(created.body.data.createFeedback.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
 
     const listed = await request(app).post("/graphql").send({
       query: `query { feedbacks(workspaceSlug: "${workspaceSlug}", status: open, search: "exports") { id title } }`,

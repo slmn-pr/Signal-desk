@@ -19,6 +19,8 @@ import type {
 } from "@/lib/types";
 
 const SESSION_KEY = "signaldesk.session.v1";
+const DEMO_OWNER_EMAIL = "demo-owner@example.test";
+const DEMO_OWNER_PASSWORD = "SignalDeskDemo2026!";
 const STATUSES: FeedbackStatus[] = [
   "open",
   "under_review",
@@ -1013,6 +1015,14 @@ export function SignalDeskApp() {
                   <button type="button" role="tab" aria-selected={authMode === "login"} className={authMode === "login" ? "auth-selected" : ""} onClick={() => { setAuthMode("login"); setError(""); }}>Sign in</button>
                   <button type="button" role="tab" aria-selected={authMode === "register"} className={authMode === "register" ? "auth-selected" : ""} onClick={() => { setAuthMode("register"); setError(""); }}>Create account</button>
                 </div>
+                {authMode === "login" && (
+                  <div className="demo-credentials" aria-label="Demo account credentials">
+                    <strong>Demo account</strong>
+                    <span><span>Email</span><code>{DEMO_OWNER_EMAIL}</code></span>
+                    <span><span>Password</span><code>{DEMO_OWNER_PASSWORD}</code></span>
+                    <small>Shared demo access. Changes appear on this board.</small>
+                  </div>
+                )}
                 <form className="dialog-form" onSubmit={(event) => void submitAuth(event)}>
                   {authMode === "register" && <label>Your name<input name="name" autoComplete="name" required maxLength={120} /></label>}
                   <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>

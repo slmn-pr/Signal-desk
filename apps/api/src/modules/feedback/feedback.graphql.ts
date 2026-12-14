@@ -186,6 +186,8 @@ const resolvers = {
       context.commentCountByFeedbackId.load(feedback._id.toString()),
     viewerHasVoted: (feedback: { _id: Types.ObjectId }, _args: unknown, context: GraphQLContext) =>
       context.viewerVotesByFeedbackId.load(feedback._id.toString()),
+    createdAt: (feedback: { createdAt: Date }) => feedback.createdAt.toISOString(),
+    updatedAt: (feedback: { updatedAt: Date }) => feedback.updatedAt.toISOString(),
   },
 };
 

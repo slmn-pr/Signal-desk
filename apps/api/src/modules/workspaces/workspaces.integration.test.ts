@@ -11,6 +11,7 @@ const mongoUri = process.env.TEST_MONGODB_URI;
 describe.skipIf(!mongoUri)("workspaces GraphQL API", () => {
   let app: Awaited<ReturnType<typeof createApp>>["app"];
   let token: string;
+  let workspaceSlug: string;
 
   beforeAll(async () => {
     await connectToDatabase(mongoUri);
@@ -33,15 +34,28 @@ describe.skipIf(!mongoUri)("workspaces GraphQL API", () => {
   });
 
   it("creates a workspace and makes the creator its owner", async () => {
+    workspaceSlug = `acme-${Date.now()}`;
     const response = await request(app)
       .post("/graphql")
       .set("Authorization", `Bearer ${token}`)
       .send({
-        query: `mutation { createWorkspace(name: "Acme", slug: "acme-${Date.now()}") { id slug } }`,
+        query: `mutation { createWorkspace(name: "Acme", slug: "${workspaceSlug}") { id slug } }`,
       });
 
     expect(response.body.errors).toBeUndefined();
     const workspaceId = response.body.data.createWorkspace.id;
     expect(await MembershipModel.exists({ workspaceId, role: "owner" })).toBeTruthy();
+  });
+
+  it("loads a workspace from its public slug", async () => {
+    const response = await request(app)
+      .post("/graphql")
+      .send({
+        query: `query { workspace(slug: "${workspaceSlug}") { id name slug createdAt } }`,
+      });
+
+    expect(response.body.errors).toBeUndefined();
+    expect(response.body.data.workspace.slug).toBe(workspaceSlug);
+    expect(response.body.data.workspace.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 });

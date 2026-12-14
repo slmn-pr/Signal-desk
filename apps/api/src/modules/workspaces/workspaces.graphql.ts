@@ -30,8 +30,8 @@ const typeDefs = `#graphql
 
 const resolvers = {
   Query: {
-    workspace: (_parent: unknown, args: { slug: string }) =>
-      WorkspaceModel.findOne({ slug: args.slug.trim().toLowerCase() }),
+    workspace: async (_parent: unknown, args: { slug: string }) =>
+      WorkspaceModel.findOne({ slug: args.slug.trim().toLowerCase() }).exec(),
     workspaces: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
       const userId = requireUser(context);
       const memberships = await MembershipModel.find({ userId }).select("workspaceId").lean();
@@ -73,6 +73,7 @@ const resolvers = {
   },
   Workspace: {
     id: (workspace: { _id: Types.ObjectId }) => workspace._id.toString(),
+    createdAt: (workspace: { createdAt: Date }) => workspace.createdAt.toISOString(),
   },
 };
 

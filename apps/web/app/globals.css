@@ -313,6 +313,15 @@ h1, h2, h3, p { margin-top: 0; }
 .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; border-radius: 8px; background: #f3f4f7; }
 .auth-switch button { min-height: 34px; border: 0; border-radius: 6px; background: transparent; color: #767a87; font-size: 12px; cursor: pointer; }
 .auth-switch button.auth-selected { background: #fff; color: #333541; box-shadow: 0 1px 4px rgb(26 28 40 / 10%); font-weight: 600; }
+.demo-credentials {
+  display: grid; gap: 5px; margin: -5px 0 16px; padding: 11px 12px;
+  border: 1px solid #e5e5f2; border-radius: 8px; background: #f8f8fc;
+  color: #666b78; font-size: 11px;
+}
+.demo-credentials > strong { color: #383a47; font-size: 12px; font-weight: 600; }
+.demo-credentials > span { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-credentials code { color: #3e4072; font-family: ui-monospace, "Cascadia Code", monospace; overflow-wrap: anywhere; }
+.demo-credentials small { margin-top: 2px; color: #858a97; font-size: 10px; }
 .dialog-form { display: grid; gap: 14px; }
 .workspace-list { display: grid; gap: 7px; margin: -3px 0 19px; }
 .workspace-list-label { color: #777c89; font-size: 11px; font-weight: 600; }

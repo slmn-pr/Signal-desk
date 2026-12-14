@@ -1,6 +1,8 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import { membershipRoles } from "./enums.js";
+
+const { model, models, Schema } = mongoose;
 
 const membershipSchema = new Schema(
   {

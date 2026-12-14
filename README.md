@@ -230,3 +230,21 @@ or open a public board with `http://localhost:3000/?workspace=<workspace-slug>`.
 The frontend talks to the GraphQL API directly; authentication tokens are kept
 in browser local storage. Use `bun run web:typecheck` and `bun run web:build`
 to check the frontend.
+
+### Local demo data
+
+The demo seed creates a clearly labeled `SignalDesk Demo (Synthetic Data)`
+workspace with example feedback, votes, comments, and a demo owner. It only
+runs against the local development `signaldesk` database and is safe to rerun;
+it does not clear unrelated records. The sign-in dialog displays the shared
+demo-owner credentials, and each seed run resets the owner to that demo-only
+password.
+
+```sh
+docker compose up --build -d
+```
+
+Compose starts MongoDB, seeds the demo workspace before starting the API, then
+serves the web app. Open `http://localhost:3000/?workspace=signaldesk-demo` to
+browse the board. Stop the demo with `docker compose down`; the database volume
+is preserved.

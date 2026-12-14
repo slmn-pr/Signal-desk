@@ -9,6 +9,7 @@
   "scripts": {
     "db:up": "docker compose up -d mongodb",
     "db:down": "docker compose down",
+    "db:seed": "bun run --filter @signaldesk/api seed",
     "dev": "bun run --filter @signaldesk/api dev",
     "web:dev": "bun run --filter @signaldesk/web dev",
     "web:build": "bun run --filter @signaldesk/web build",
